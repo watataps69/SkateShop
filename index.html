@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davao Skateshop</title>
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+<div class="floating-cart" onclick="toggleCart()">
+    CART (<span id="cart-count">0</span>)
+</div>
+
+<div class="navbar">
+    <a href="shop.html">Home</a>
+    <a href="ads.html">Ads</a>
+    <a href="Social.html">Social</a>
+    <a href="about.html">About</a>
+</div>
+
+<div class="shop">
+    <h1>Davao Skateshop</h1>
+    <p class="Tagline">Born From The Streets</p>
+</div>
+
+<div class="board">
+    <img src="board1.png" alt="Board 1">
+    <div class="board-info">
+        <h2 class="product-name">Girl Skateboard</h2>
+        <p class="price">₱3,500</p>
+        <div class="button-group">
+            <button class="shop-btn" onclick="addToCart('Girl Skateboard', 3500)">ADD TO CART</button>
+            <button class="shop-btn" onclick="buyNow('Girl Skateboard', 3500)">BUY NOW</button>
+        </div>
+    </div>
+</div>
+
+<div class="board">
+    <img src="board2.png" alt="Board 2">
+    <div class="board-info">
+        <h2 class="product-name">Agenda Board</h2>
+        <p class="price">₱2,500</p>
+        <div class="button-group">
+            <button class="shop-btn" onclick="addToCart('Agenda Board', 2500)">ADD TO CART</button>
+            <button class="shop-btn" onclick="buyNow('Agenda Board', 2500)">BUY NOW</button>
+        </div>
+    </div>
+</div>
+
+<div class="board">
+    <img src="board3.png" alt="Board 3">
+    <div class="board-info">
+        <h2 class="product-name">Agenda True Local Board</h2>
+        <p class="price">₱2,500</p>
+        <div class="button-group">
+            <button class="shop-btn" onclick="addToCart('Agenda True Local', 2500)">ADD TO CART</button>
+            <button class="shop-btn" onclick="buyNow('Agenda True Local', 2500)">BUY NOW</button>
+        </div>
+    </div>
+</div>
+
+<div class="board">
+    <img src="board4.png" alt="Board 4">
+    <div class="board-info">
+        <h2 class="product-name">Zero Blood Board</h2>
+        <p class="price">₱4,000</p>
+        <div class="button-group">
+            <button class="shop-btn" onclick="addToCart('Zero Blood Board', 4000)">ADD TO CART</button>
+            <button class="shop-btn" onclick="buyNow('Zero Blood Board', 4000)">BUY NOW</button>
+        </div>
+    </div>
+</div>
+
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2>YOUR CART</h2>
+        <span class="close-btn" onclick="toggleCart()">&times;</span>
+    </div>
+    <div id="cart-items-container" class="cart-items">
+        <p id="empty-msg" style="color: gray; text-align: center; margin-top: 50px; font-size: 14px;">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+        <div class="total-section">
+            <p>TOTAL:</p>
+            <p id="cart-total" style="color: red;">₱0</p>
+        </div>
+        <button class="checkout-btn" onclick="openCheckoutModal()">CHECKOUT</button>
+    </div>
+</div>
+
+<div id="checkoutModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
+        <h2 style="color: red; margin-bottom: 20px;">CHECKOUT DETAILS</h2>
+        <form id="checkout-form" onsubmit="submitOrder(event)">
+            <input type="text" id="cust-name" placeholder="Full Name" required>
+            <input type="text" id="cust-address" placeholder="Full Address" required>
+            <input type="tel" id="cust-phone" placeholder="CP Number" required>
+            <input type="text" id="cust-postal" placeholder="Postal Code" required>
+            <button type="submit" class="checkout-btn" style="margin-top: 20px;">CONFIRM ORDER</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    function toggleCart() {
+        document.getElementById("cartSidebar").classList.toggle("active");
+    }
+
+    function addToCart(name, price) {
+        const itemId = Date.now();
+        cart.push({id: itemId, name: name, price: price});
+        total += price;
+        updateCartUI();
+        
+        const cartSidebar = document.getElementById("cartSidebar");
+        if (!cartSidebar.classList.contains("active")) {
+            cartSidebar.classList.add("active");
+        }
+    }
+
+    function buyNow(name, price) {
+        addToCart(name, price);
+        openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+        if(cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+        document.getElementById("checkoutModal").style.display = "flex";
+    }
+
+    function closeCheckoutModal() {
+        document.getElementById("checkoutModal").style.display = "none";
+    }
+
+    // FUNCTION TO SUBMIT AND CLEAR FORM
+    function submitOrder(event) {
+        event.preventDefault();
+        
+        // Show success message
+        alert("Order Placed Successfully! Thank you for supporting Davao Skateshop.");
+        
+        // 1. Reset the Form (Burahin ang Name, Address, etc.)
+        document.getElementById("checkout-form").reset();
+        
+        // 2. Clear the Cart Array
+        cart = [];
+        total = 0;
+        
+        // 3. Update the UI
+        updateCartUI();
+        closeCheckoutModal();
+        
+        // Close sidebar too if open
+        const cartSidebar = document.getElementById("cartSidebar");
+        if (cartSidebar.classList.contains("active")) {
+            cartSidebar.classList.remove("active");
+        }
+    }
+
+    function removeItem(id) {
+        const itemIndex = cart.findIndex(item => item.id === id);
+        if (itemIndex > -1) {
+            total -= cart[itemIndex].price;
+            cart.splice(itemIndex, 1);
+        }
+        if (cart.length === 0) total = 0;
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const container = document.getElementById("cart-items-container");
+        const totalDisplay = document.getElementById("cart-total");
+        const countDisplay = document.getElementById("cart-count");
+
+        container.innerHTML = "";
+
+        if (cart.length === 0) {
+            container.innerHTML = '<p id="empty-msg" style="color: gray; text-align: center; margin-top: 50px; font-size: 14px;">Your cart is empty.</p>';
+        } else {
+            cart.forEach(item => {
+                const itemDiv = document.createElement("div");
+                itemDiv.className = "cart-item-entry animate-in";
+                itemDiv.innerHTML = `
+                    <div class="item-details">
+                        <span class="remove-x" onclick="removeItem(${item.id})">&times;</span>
+                        <span>${item.name}</span>
+                    </div>
+                    <span>₱${item.price.toLocaleString()}</span>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+        countDisplay.innerText = cart.length;
+        totalDisplay.innerText = "₱" + total.toLocaleString();
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById("checkoutModal");
+        if (event.target == modal) {
+            closeCheckoutModal();
+        }
+    }
+</script>
+
+</body>
+</html>

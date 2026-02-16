@@ -1,0 +1,90 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body{
+    background-color: rgb(0, 0, 0);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    background-color: black;
+    border-bottom: 3px solid white;
+}
+
+.navbar a{
+    color: white;
+    text-decoration: none;
+    margin: 0 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar a:hover{
+    color: red;
+}
+
+/* TITLE */
+.shop{
+    text-align: center;
+    position: relative;
+    padding-top: 20px;
+}
+
+.shop h1{
+    color: rgb(255, 0, 0);
+    font-size: 70px;
+    letter-spacing: 3px;
+}
+
+.shop p{
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+/* SKATER ADS */
+.ad-wrapper {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    gap: 50px;              
+    padding: 50px 20px;
+    flex-wrap: wrap;
+}
+
+#pro, #pro-large {
+    cursor: pointer;
+    border: 1px solid #333; 
+    transition: 0.3s;
+    background-color: #111;
+}
+
+#pro {
+    width: 450px; 
+}
+
+#pro-large {
+    width: 450px; 
+}
+
+#pro img, #pro-large img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Hover effect*/
+#pro:hover, #pro-large:hover {
+    border-color: red;
+    transform: translateY(-5px); 
+}
